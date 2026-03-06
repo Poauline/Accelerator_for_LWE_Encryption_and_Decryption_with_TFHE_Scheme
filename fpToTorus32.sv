@@ -1,10 +1,8 @@
 module fpToTorus32(
-    input [31:0] error,
-    input clock,
-    output logic [31:0] error_torus32
+    input [31:0] x_in,
+    output logic [31:0] x_torus32
 );
-    always_ff @(posedge clock) begin
-        //mask to keep decimals 
-        error_torus32 <= error & 32'b1000_0000_0000_0000_1111_1111_1111_1111; 
+    always_comb begin
+        x_torus32 <= x_in & 32'b0000_0000_0000_0000_1111_1111_1111_1111;  //est ce qu'on met 1 en bit de signe ?
     end
 endmodule
