@@ -1,7 +1,7 @@
-module fpToTorus(
+module fpToTorus32(
     input [31:0] error,
     input clock,
-    output [31:0] error_torus32
+    output logic [31:0] error_torus32
 );
     always_ff @(posedge clock) begin
         //mask to keep decimals 
